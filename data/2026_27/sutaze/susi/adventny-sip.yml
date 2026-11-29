@@ -3,7 +3,7 @@ type: sutaz
 sciences:
   - other
 date:
-  start: "2026-12-01"
+  start: "2026-11-29"
   end: "2026-12-31"
 contestants:
   min: null
@@ -12,5 +12,5 @@ places:
   - online
 organizers:
   - trojsten
-info: 'Online tímová začiatočnícka adventná šifrovačka. Každý deň do Vianoc zverejníme jednu jednoduchú šifru, po určitom čase k šifrám pribúdajú aj nápovedy. Každý rok si pripravíme novú stránku zladenú s témou.'
-link: https://advent.susi.sk
+info: 'Online tímová začiatočnícka adventná šifrovačka. Každý deň do Vianoc zverejníme jednu jednoduchú šifru, po dvoch dňoch k šifrám pribúdajú aj nápovedy. Tento rok sa na vás tešíme s Adventnou Zoo.'
+link: https://advent.susi.sk/2026
