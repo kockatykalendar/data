@@ -45,6 +45,14 @@ def school_year_from_date(date: date) -> str:
         return "%d_%d" % (date.year - 1, date.year % 100)
     return "%d_%d" % (date.year, (date.year + 1) % 100)
 
+def parse_event_date(event_data: dict[str, Any], key: str) -> date:
+    """Parses date.<key>; strptime alone would also accept e.g. 2027-07-2, and old fastjsonschema even 2027-13-45."""
+    value = event_data["date"][key]
+    try: parsed = datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError: parsed = None
+    if parsed is None or parsed.isoformat() != value: raise JsonSchemaValueException("Event date.%s \"%s\" is not a valid date in format YYYY-MM-DD." % (key, value))
+    return parsed
+
 def years_from_school_year(school_year: str) -> tuple[int, int]:
     start_year = int(school_year.split("_")[0])
     return (start_year, start_year + 1)
@@ -222,7 +230,7 @@ for year_directory in sorted(os.listdir(os.path.join(ROOT, "data"))):
                 for organizer in event_data["organizers"]:
                     if organizer not in OUTPUT_ORGANIZERS:
                         raise JsonSchemaValueException("Event organizer %s has no entry in \"organizers\" directory." % (organizer))
-                event_date = datetime.strptime(event_data["date"]["start"], "%Y-%m-%d").date()
+                event_date = parse_event_date(event_data, "start")
                 event_year = int(school_year_from_date(event_date)[:4])
 
                 directory_year = int(directory_year_string)
@@ -234,7 +242,7 @@ for year_directory in sorted(os.listdir(os.path.join(ROOT, "data"))):
 
                 end_date = event_date
                 if "end" in event_data["date"].keys():
-                    end_date = datetime.strptime(event_data["date"]["end"], "%Y-%m-%d").date()
+                    end_date = parse_event_date(event_data, "end")
                     if end_date < event_date:
                         raise JsonSchemaValueException("Event ends before it starts.")
                 # HH:MM strings compare correctly as text.

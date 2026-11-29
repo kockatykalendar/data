@@ -4,7 +4,7 @@ sciences:
   - mat
 date:
   start: "2027-06-27"
-  end: "2027-07-2"
+  end: "2027-07-02"
 contestants:
   min: zs5
   max: zs6

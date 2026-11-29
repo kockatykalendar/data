@@ -1,2 +1,2 @@
-fastjsonschema==2.15.3
+fastjsonschema==2.21.2
 PyYAML==5.3.1
