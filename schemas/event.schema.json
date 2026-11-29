@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kockatykalendar.sk/v0.1.0/event.schema.json",
+  "$id": "https://kockatykalendar.sk/v0.1.1/event.schema.json",
   "title": "Event",
   "description": "An event in the calendar",
   "type": "object",
@@ -37,6 +37,16 @@
           "description": "End date",
           "type": "string",
           "format": "date"
+        },
+        "start_time": {
+          "description": "Start time (on the start date) in 24-hour format HH:MM",
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "end_time": {
+          "description": "End time (on the end date, or on the start date if there is no end date) in 24-hour format HH:MM",
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
         },
         "text": {
           "description": "Event date for user",

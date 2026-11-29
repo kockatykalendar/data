@@ -17,6 +17,10 @@ date:
   start: "2020-01-01"
   # (optional) Koniec udalosti YYYY-MM-DD
   end: "2020-01-02"
+  # (optional) Cas zaciatku (v den zaciatku) vo formate HH:MM, vzdy v uvodzovkach
+  start_time: "09:00"
+  # (optional) Cas konca (v den konca, resp. v den zaciatku, ak koniec nie je uvedeny) vo formate HH:MM, vzdy v uvodzovkach
+  end_time: "16:30"
   # (optional) Text, ktory sa zobrazi miesto datumu. Vyuzitie napriklad ak nie je este znamy presny datum
   text: "január/február"
 
@@ -52,5 +56,5 @@ color: "red"
 # (optional) Udaje k notifikaciam
 notifications:
   # Zoznam poctu dni pred akciou, kedy sa ma posielat mail zaujemcom
-  remind_days_before: 
+  remind_days_before:
     - 5

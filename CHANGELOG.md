@@ -5,6 +5,10 @@ Všetky podstatné zmeny tohto projektu by mali byť zaznamenané v tomto súbor
 Formát changelogu založený na [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 používame [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.1.1 - 2026-11-29
+### Added
+- Pridané nepovinné `date.start_time` a `date.end_time` pri eventoch na presný čas začiatku a konca vo formáte `HH:MM` (24-hodinový formát, v YAML vždy v úvodzovkách).
+
 ## 0.1.0 - 2026-11-05
 ### Added
 - Nové vedné obory v `sciences`: `any` (akcia pre všetky obory), `bio` a `chem`.

@@ -211,8 +211,14 @@ for year_directory in sorted(os.listdir(os.path.join(ROOT, "data"))):
             path = os.path.join(directory[0], file)
 
             try:
-                with open(path) as f:
-                    event_data = validate_event(yaml.safe_load(f))
+                with open(path) as f: raw_event_data = yaml.safe_load(f)
+                # YAML 1.1 reads unquoted 10:30 as a base-60 number (630), while 09:30 stays a string.
+                raw_date = raw_event_data.get("date") if isinstance(raw_event_data, dict) else None
+                if isinstance(raw_date, dict):
+                    for time_key in ("start_time", "end_time"):
+                        if isinstance(raw_date.get(time_key), int):
+                            raise JsonSchemaValueException("Event date.%s must be quoted, e.g. %s: \"10:30\"." % (time_key, time_key))
+                event_data = validate_event(raw_event_data)
                 for organizer in event_data["organizers"]:
                     if organizer not in OUTPUT_ORGANIZERS:
                         raise JsonSchemaValueException("Event organizer %s has no entry in \"organizers\" directory." % (organizer))
@@ -226,10 +232,14 @@ for year_directory in sorted(os.listdir(os.path.join(ROOT, "data"))):
                 elif event_year == directory_year + 1: # Don't raise an exception, this is quite usual and probably not a mistake
                     warn(path, "Event with date %s is in previous year %s." % (event_data["date"]["start"], directory_year_string), year=directory_year)
 
+                end_date = event_date
                 if "end" in event_data["date"].keys():
                     end_date = datetime.strptime(event_data["date"]["end"], "%Y-%m-%d").date()
                     if end_date < event_date:
                         raise JsonSchemaValueException("Event ends before it starts.")
+                # HH:MM strings compare correctly as text.
+                if end_date == event_date and event_data["date"].get("end_time", "24:00") < event_data["date"].get("start_time", "00:00"):
+                    raise JsonSchemaValueException("Event ends (%s) before it starts (%s)." % (event_data["date"]["end_time"], event_data["date"]["start_time"]))
 
                 if not "places" in event_data.keys() or len(event_data["places"]) == 0:
                     if args.missing_place_warnings: warn(path, "Event has missing or empty attribute \"places\".", year=event_year)
