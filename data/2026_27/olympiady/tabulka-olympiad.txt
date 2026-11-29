@@ -92,8 +92,8 @@ zs5	ss1			9.3.2027		20.4.2027	31.5.-4.6.2027
 Dejepisná olympiáda
 ss1	ss4	Kategórie A, B		do 10.2.2027
 zs6	zs9	Kategórie C, D, E, F		do 11.12.2026	4.2.2027
-zs6	zs9	Kategórie A, B, C, D, E				7.4.2027
-zs6	zs9	Kategórie A, B, C, D					11.-13.5.2027
+zs7	ss4	Kategórie A, B, C, D, E				7.4.2027
+zs8	ss4	Kategórie A, B, C, D					11.-13.5.2027
 
 Olympiáda zo slovenského jazyka a literatúry
 ss1	ss4	Kategórie A, B		do 11.12.2026
