@@ -1,0 +1,16 @@
+name: Mathildovanie – príprava na krajské kolo A
+type: sutaz
+sciences:
+  - mat
+date:
+  start: "2026-12-29"
+  end: "2027-01-11"
+contestants:
+  min: ss3
+  max: ss4
+places:
+  - online
+organizers:
+  - mathcomps
+info: 'Krajské kolo MO kategórie A nanečisto, pred ostrým 12. januára. Riešiš štyri úlohy zhruba na jeho úrovni a počas súťaže ti k riešeniam dá spätnú väzbu AI chatbotka. Máš na to štyri hodiny, ktoré si spustíš kedykoľvek počas okna. Hodnotí ich človek.'
+link: https://mathcomps.org/sk/mathildovanie?round=mc-2026-6
